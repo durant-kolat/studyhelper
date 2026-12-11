@@ -12,13 +12,13 @@ export function usePaymentMethods(country: string, skip = false): PaymentMethods
 
   useEffect(() => {
     if (skip) return;
-    // Pas de fetch, Notch Pay est toujours là
+    // Pas de fetch, Notch
     setState({
       loading: false,
       error: false,
       enabled: true,
       methods: {
-        notchpay: { id: "notchpay", available: true, currency: "XAF", requiresPhone: true, flow: "push" }
+      
       }
     });
   }, [country, skip]);
