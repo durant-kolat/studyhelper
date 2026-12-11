@@ -35,7 +35,7 @@ function ReturnContent() {
   const [cancelError, setCancelError] = useState<string | null>(null);
 
   // Le navigateur ne décide JAMAIS que c'est payé : il demande au SERVEUR de vérifier le paiement
-  // auprès du prestataire (MTN, Orange Money ou PayPal) et affiche l'état réel renvoyé.
+  // auprès du prestataire (Fapshi) et affiche l'état réel renvoyé.
   // Tant que le paiement est « pending », rien n'est activé.
   useEffect(() => {
     if (!ref) return;
