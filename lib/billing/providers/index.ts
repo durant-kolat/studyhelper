@@ -1,25 +1,22 @@
-// Registre des prestataires : un seul endroit pour passer d'un moyen de paiement
-// ou d'un identifiant enregistré au bon prestataire.
-//   Notch Pay → API Notch Pay directe (MTN MoMo + Orange Money + carte via Notch Pay)
-// Anciens prestataires (MTN direct, Orange direct, PayPal, CamPay, Lygos, Monetbil, CinetPay) : retirés ;
-// leurs paiements restent dans l'historique.
+// Registre des prestataires : un seul endroit pour passer d'un moyen de paiement (mtn / orange) ou d'un identifiant enregistré
+// au bon prestataire. Aujourd'hui : FAPSHI pour les deux. Anciens prestataires (CamPay, Lygos, Monetbil, CinetPay, MTN / Orange /
+// PayPal directs) : retirés ; leurs paiements restent dans l'historique (providerById renvoie null → « unsupported », jamais activés).
 
-import { providerIdForMethod, type PaymentMethodId, type ProviderId } from "../../payment-methods";
-import { notchpayProvider } from "./notchpay";
+import { PAYMENT_METHODS, type PaymentMethodId, type ProviderId } from "../../payment-methods";
+import { fapshiProvider } from "./fapshi";
 import { supportsAutoRenew, type PaymentProvider } from "./types";
 
 const REGISTRY: Record<ProviderId, PaymentProvider> = {
-  notchpay: notchpayProvider,
+  fapshi: fapshiProvider,
 };
 
 export function providerForMethod(method: PaymentMethodId): PaymentProvider {
-  return REGISTRY[providerIdForMethod(method)];
+  return REGISTRY[PAYMENT_METHODS[method].provider];
 }
 
-/** Prestataire d'un paiement déjà enregistré ; null pour les ANCIENS (MTN direct, Orange direct, PayPal, CamPay, Lygos, Monetbil, CinetPay : hors circuit, historique seulement). */
+/** Prestataire d'un paiement déjà enregistré ; null pour les ANCIENS (hors circuit, historique seulement). */
 export function providerById(id: string | null | undefined): PaymentProvider | null {
-  if (id && Object.prototype.hasOwnProperty.call(REGISTRY, id)) return REGISTRY[id as ProviderId];
-  return null;
+  return id && Object.prototype.hasOwnProperty.call(REGISTRY, id) ? REGISTRY[id as ProviderId] : null;
 }
 
 export function allProviders(): PaymentProvider[] {
@@ -31,4 +28,5 @@ export function autoRenewAvailable(): boolean {
   return allProviders().some((p) => supportsAutoRenew(p) && p.isConfigured());
 }
 
-export { notchpayProvider };
+export { supportsAutoRenew, fapshiProvider };
+export type { PaymentProvider };

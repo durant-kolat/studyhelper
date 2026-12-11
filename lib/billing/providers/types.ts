@@ -1,4 +1,4 @@
-// Contrat commun des prestataires de paiement : MTN MoMo (direct), Orange Money (direct), PayPal (PayPal + cartes Visa / Mastercard).
+// Contrat commun des prestataires de paiement (aujourd'hui : Fapshi, pour MTN MoMo et Orange Money).
 // SERVEUR UNIQUEMENT. Chaque prestataire traduit sa propre API vers ces formes :
 // le reste de l'application (initiation, webhooks, vérification, cron) ne connaît
 // que ce contrat.
@@ -32,11 +32,9 @@ export type ProviderPaymentContext = {
   userId: string;
   customerName: string;
   customerEmail: string | null;
-  /** Numéro mobile (9 chiffres), uniquement pour les moyens qui le demandent (MTN). */
+  /** Numéro mobile (9 chiffres), uniquement pour les moyens qui le demandent. */
   phone: string | null;
-  /** Pays du paiement (ISO 3166-1 alpha-2) : choisit les identifiants opérateur et la devise. */
-  country: string;
-  /** Moyen choisi (ex. « card » ouvre le formulaire carte de PayPal, « paypal » la connexion au compte). */
+  /** Moyen choisi par le client (mtn / orange) : détermine l'opérateur du paiement direct. */
   method: PaymentMethodId;
   urls: { notify: string; return: string; cancel: string };
 };
@@ -62,10 +60,10 @@ export interface PaymentProvider {
    */
   capabilities: { autoRenew: boolean };
   /** Devise attendue par le prestataire (ex. XAF). */
-  currency(country?: string): string;
+  currency(): string;
   /** Durée de validité d'un paiement en attente (minutes). */
   pendingTtlMinutes: number;
-  isConfigured(country?: string): boolean;
+  isConfigured(): boolean;
   /** Message affiché quand le prestataire n'est pas configuré. */
   unavailableMessage: string;
   newReference(): string;
