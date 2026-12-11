@@ -352,11 +352,11 @@ export default function Home() {
                 </p>
               </div>
               <p className="mt-4 font-display text-3xl text-ink">
-                2 500 FCFA
+                1 000 FCFA
                 <span className="text-base font-normal text-slate"> / mois</span>
               </p>
               <p className="text-xs text-slate">
-                ou 7 000 FCFA / trimestre · 29 500 FCFA / an
+                ou 2 800 FCFA / trimestre · 11 800 FCFA / an
               </p>
               <ul className="mt-4 space-y-2 text-sm text-slate">
                 <li>✓ Sans publicité</li>
@@ -379,7 +379,7 @@ export default function Home() {
                 </p>
               </div>
               <p className="mt-4 font-display text-3xl text-ink">
-                3 000 FCFA
+                1 000 FCFA
                 <span className="text-base font-normal text-slate"> / mois</span>
               </p>
               <ul className="mt-4 space-y-2 text-sm text-slate">
