@@ -22,9 +22,8 @@
     "test:exam-speech": "tsx tests/exam-speech.test.ts",
     "test:exam-open": "tsx tests/exam-open.test.ts",
     "test:batches": "tsx tests/question-batches.test.ts",
-    "test:payments-direct": "tsx tests/payments-direct.test.ts",
-    "test:payment-countries": "tsx tests/payment-countries.test.ts",
     "test:dashboard": "tsx tests/dashboard-stats.test.ts",
+    "test:fapshi": "tsx tests/fapshi.test.ts",
     "check:gemini": "tsx scripts/check-gemini-model.ts",
     "check:gemini:practice": "tsx scripts/check-gemini-model.ts --practice"
   },
