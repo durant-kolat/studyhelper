@@ -3,7 +3,7 @@
 // SERVEUR UNIQUEMENT (tâche planifiée /api/cron/premium).
 //
 // État actuel (voir capabilities de chaque prestataire) :
-//   MTN / Orange / PayPal : renouvellement MANUEL (aucun prélèvement récurrent implémenté ; jamais simulé)
+//   MTN / Orange (Fapshi) : renouvellement MANUEL (aucun prélèvement récurrent implémenté ; jamais simulé)
 // → rien n'est simulé : tant qu'aucun prestataire ne supporte `chargeRecurring`, ce module
 //   ne prélève personne et l'utilisateur renouvelle à la main (rappels J-7, J-3, jour J).
 //

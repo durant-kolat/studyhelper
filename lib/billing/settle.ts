@@ -30,7 +30,7 @@ export type SettleKind =
   | "cancelled"
   | "expired"
   | "rejected" // incohérence (montant, utilisateur…) : jamais activé
-  | "unsupported" // ancien prestataire (CamPay, Lygos, Monetbil, CinetPay) : hors circuit, jamais activé ni modifié
+  | "unsupported" // ancien prestataire (CamPay, Lygos, Monetbil, CinetPay, MTN / Orange / PayPal directs) : hors circuit, jamais activé ni modifié
   | "not_found"
   | "error"; // prestataire injoignable ou base indisponible : à réessayer
 
