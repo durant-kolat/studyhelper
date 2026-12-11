@@ -407,14 +407,14 @@ export async function getOrientation(fields: {
 }
 
 // ---------------------------------------------------------------------------
-// Paiements (Premium, cours de répétition) — MTN MoMo et Orange Money (API officielles
-// des opérateurs), Visa / Mastercard et PayPal (page du prestataire). Le montant et la durée sont TOUJOURS fixés
+// Paiements (Premium, cours de répétition) — MTN MoMo et Orange Money via Fapshi (demande de paiement sur
+// le téléphone du client). Le montant et la durée sont TOUJOURS fixés
 // côté serveur ; le navigateur ne peut ni les modifier ni « déclarer » un paiement réussi.
 // ---------------------------------------------------------------------------
 
 export type StartPaymentRequest =
-  | { type: "premium"; plan: Term; method: PaymentMethodId; phone?: string; /** ISO 3166-1 (défaut : CM) */ country?: string }
-  | { type: "tutoring"; offerId: string; method: PaymentMethodId; phone?: string; country?: string };
+  | { type: "premium"; plan: Term; method: PaymentMethodId; phone?: string }
+  | { type: "tutoring"; offerId: string; method: PaymentMethodId; phone?: string };
 
 export class PaymentError extends Error {
   code: string | null;

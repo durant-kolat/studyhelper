@@ -23,7 +23,8 @@ export const DEFAULT_PLAN_DAYS: Record<Term, number> = {
 /** @deprecated conservé pour compatibilité : l'activation se fait désormais en jours. */
 export const TERM_MONTHS: Record<Term, number> = { mensuel: 1, trimestriel: 3, annuel: 12 };
 
-const STANDARD: Partial<Record<Term, number>> = { mensuel: 2500, trimestriel: 7000, annuel: 29500 };
+// Tarifs (FCFA). Mensuel : 1 000 FCFA pour tous. Trimestre / année : même structure de remise qu'avant (÷ 2,5), à ajuster ici si besoin.
+const STANDARD: Partial<Record<Term, number>> = { mensuel: 1000, trimestriel: 2800, annuel: 11800 };
 
 /** Tarifs (FCFA) par type de compte. `entreprise` : sur devis, pas d'auto-souscription. */
 export const PREMIUM_PRICES: Record<string, Partial<Record<Term, number>>> = {
@@ -31,57 +32,11 @@ export const PREMIUM_PRICES: Record<string, Partial<Record<Term, number>>> = {
   eleve_secondaire: STANDARD,
   etudiant: STANDARD,
   formation_pro: STANDARD,
-  enseignant: { mensuel: 3000 },
+  enseignant: { mensuel: 1000 },
 };
 
 export function isTerm(value: unknown): value is Term {
   return typeof value === "string" && (TERMS as readonly string[]).includes(value);
-}
-
-// ---------------------------------------------------------------------------
-// Tarifs dans d'AUTRES devises : jamais convertis automatiquement (un prix est une décision commerciale).
-//   XAF et XOF (francs CFA) : même valeur (parité fixe avec l'euro) → mêmes montants que le tarif de base.
-//   Autres devises (GHS, UGX, ZAR…) : tableau JSON NON secret NEXT_PUBLIC_PREMIUM_PRICES_JSON, lu par le serveur ET par l'interface :
-//   {"GHS":{"standard":{"mensuel":25,"trimestriel":70,"annuel":280},"enseignant":{"mensuel":30}}}
-//   Devise absente du tableau → le pays n'est pas payable (« tarif non défini »), jamais de prix inventé.
-// ---------------------------------------------------------------------------
-export type PriceTable = Record<string, { standard?: Partial<Record<Term, number>>; enseignant?: Partial<Record<Term, number>> }>;
-
-const validPrices = (v: unknown): Partial<Record<Term, number>> | undefined => {
-  if (!v || typeof v !== "object") return undefined;
-  const out: Partial<Record<Term, number>> = {};
-  for (const term of TERMS) {
-    const n = (v as Record<string, unknown>)[term];
-    if (typeof n === "number" && Number.isInteger(n) && n > 0 && n <= 10_000_000) out[term] = n;
-  }
-  return Object.keys(out).length ? out : undefined;
-};
-
-export function parsePriceTable(raw: string | null | undefined): PriceTable {
-  if (!raw) return {};
-  try {
-    const data = JSON.parse(raw) as Record<string, unknown>;
-    const table: PriceTable = {};
-    for (const [cur, v] of Object.entries(data ?? {})) {
-      if (!/^[A-Z]{3}$/.test(cur) || !v || typeof v !== "object") continue;
-      const standard = validPrices((v as Record<string, unknown>).standard);
-      const enseignant = validPrices((v as Record<string, unknown>).enseignant);
-      if (standard || enseignant) table[cur] = { ...(standard ? { standard } : {}), ...(enseignant ? { enseignant } : {}) };
-    }
-    return table;
-  } catch {
-    return {};
-  }
-}
-
-const ENV_PRICE_TABLE = parsePriceTable(process.env.NEXT_PUBLIC_PREMIUM_PRICES_JSON);
-
-/** Prix d'un plan dans une devise, ou null (devise non tarifée, plan inexistant pour ce profil). */
-export function premiumPriceFor(accountType: string, term: unknown, currency: string, table: PriceTable = ENV_PRICE_TABLE): number | null {
-  if (!isTerm(term) || !PREMIUM_PRICES[accountType]) return null;
-  if (currency === "XAF" || currency === "XOF") return premiumPrice(accountType, term);
-  const row = table[currency];
-  return (accountType === "enseignant" ? row?.enseignant?.[term] : row?.standard?.[term]) ?? null;
 }
 
 /** Prix (FCFA) d'un plan pour un type de compte, ou null s'il n'existe pas. */
