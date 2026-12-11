@@ -7,19 +7,15 @@ import { ShieldCheck } from "lucide-react";
 import {
   CHECKOUT_METHODS,
   PAYMENT_METHODS,
-  methodRequiresPhone,
   validateMobileMoneyPhone,
   type PaymentMethodId,
 } from "@/lib/payment-methods";
-import { DEFAULT_COUNTRY, getCountry } from "@/lib/payment-countries";
-import { usePaymentMethods, type PaymentMethodsState } from "@/lib/use-payment-methods";
 
 /**
- * Choix du moyen de paiement : MTN MoMo · Orange Money · Visa / Mastercard · PayPal.
- *   MTN MoMo → champ « Numéro de téléphone » OBLIGATOIRE : la demande de paiement est envoyée à ce numéro, le client la confirme
- *              lui-même chez l'opérateur (Study Helper ne voit jamais le code secret).
- *   Orange Money / Visa / Mastercard / PayPal → page officielle du prestataire : aucune donnée de carte ni code ici.
- * Seuls les moyens RÉELLEMENT disponibles dans le pays sont proposés (jamais un moyen non configuré présenté comme opérationnel).
+ * Choix du moyen de paiement : MTN MoMo · Orange Money (via Fapshi).
+ *   MTN MoMo · Orange Money → champ « Numéro de téléphone » OBLIGATOIRE : la demande de
+ *                  paiement est envoyée à ce numéro, le client la confirme lui-même chez l'opérateur.
+ * Study Helper ne demande jamais de code secret (PIN).
  * Le parent garde `value` et `phone`, et valide de nouveau au clic sur « Payer ».
  */
 export default function PaymentMethodSelector({
@@ -29,9 +25,6 @@ export default function PaymentMethodSelector({
   onPhoneChange,
   phoneError,
   disabled = false,
-  country = DEFAULT_COUNTRY,
-  allowed,
-  availability,
 }: {
   value: PaymentMethodId | null;
   onChange: (id: PaymentMethodId) => void;
@@ -40,35 +33,23 @@ export default function PaymentMethodSelector({
   /** Erreur imposée par le parent (ex. au clic sur « Payer »). */
   phoneError?: string | null;
   disabled?: boolean;
-  /** Pays choisi par l'utilisateur (ISO) : détermine les moyens proposés et le format du numéro. */
-  country?: string;
-  /** Restreint les moyens proposés (ex. cours particuliers : Mobile Money en francs CFA uniquement). */
-  allowed?: PaymentMethodId[];
-  /** Disponibilité déjà chargée par le parent ; sinon le sélecteur la charge lui-même. */
-  availability?: PaymentMethodsState;
 }) {
   const { t } = useI18n();
   const fieldId = useId();
   const [touched, setTouched] = useState(false);
 
-  const own = usePaymentMethods(country, Boolean(availability));
-  const state = availability ?? own;
-  const countryInfo = getCountry(country);
-  const methods = CHECKOUT_METHODS.filter((id) => state.methods[id]?.available && (!allowed || allowed.includes(id)));
-  const needsPhone = value !== null && methodRequiresPhone(value);
+  const needsPhone = value !== null && PAYMENT_METHODS[value].requiresPhone;
   let liveError: string | null = null;
   if (needsPhone && touched) {
-    const check = validateMobileMoneyPhone(phone, country);
-    liveError = check.ok ? null : country === DEFAULT_COUNTRY ? t("pay.err.phone_invalid") : t("pay.err.phone_invalid_country", { example: countryInfo?.example ?? "" });
+    const check = validateMobileMoneyPhone(phone);
+    liveError = check.ok ? null : t("pay.err.phone_invalid");
   }
   const error = phoneError ?? liveError;
 
   return (
     <div className="mt-3 space-y-3">
       <div role="radiogroup" aria-label={t("pay.title")} className="space-y-2">
-        {state.loading && <p role="status" className="text-sm text-slate">{t("common.loading" as DictKey)}</p>}
-        {!state.loading && methods.length === 0 && <p role="status" className="rounded-card bg-mist2 px-3 py-2 text-sm text-slate">{t("pay.country.method_none")}</p>}
-        {methods.map((id) => {
+        {CHECKOUT_METHODS.map((id) => {
           const method = PAYMENT_METHODS[id];
           const selected = value === id;
           return (
@@ -120,7 +101,7 @@ export default function PaymentMethodSelector({
             aria-required="true"
             aria-invalid={error ? true : undefined}
             aria-describedby={error ? `${fieldId}-error` : `${fieldId}-hint`}
-            placeholder={countryInfo?.example ?? "6XX XXX XXX"}
+            placeholder="6XX XXX XXX"
             value={phone}
             disabled={disabled}
             onChange={(e) => onPhoneChange(e.target.value)}

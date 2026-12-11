@@ -7,11 +7,9 @@ import { useEffect, useMemo, useState } from "react";
 import { Crown, Loader2, X } from "lucide-react";
 import PaymentMethodSelector from "./PaymentMethodSelector";
 import { PaymentError, startPayment } from "@/lib/api";
-import { usePaymentMethods } from "@/lib/use-payment-methods";
 import { PAYMENT_METHODS, methodRequiresPhone, validateMobileMoneyPhone, type PaymentMethodId } from "@/lib/payment-methods";
-import { formatDateFr, premiumPriceFor, type Term } from "@/lib/premium";
-import { DEFAULT_COUNTRY, countryFlag, countryName, enabledCountryCodes, formatMoney, getCountry, isCfaCurrency, suggestCountry } from "@/lib/payment-countries";
-import type { PlanOffer, PremiumOverview } from "@/lib/billing/types";
+import { formatDateFr, type Term } from "@/lib/premium";
+import type { PremiumOverview } from "@/lib/billing/types";
 
 const DAY_MS = 86_400_000;
 
@@ -39,13 +37,6 @@ export default function PremiumCheckoutSheet({
   const { t, lang } = useI18n();
   const [error, setError] = useState<string | null>(null);
   const [resumeRef, setResumeRef] = useState<string | null>(null);
-  // Pays : proposé d'après la langue du navigateur (jamais l'adresse IP), toujours modifiable par l'utilisateur.
-  const enabledCountries = useMemo(() => enabledCountryCodes(), []);
-  const [country, setCountry] = useState<string>(() =>
-    suggestCountry(typeof navigator !== "undefined" ? (navigator.languages?.length ? navigator.languages : [navigator.language]) : [], enabledCountryCodes()),
-  );
-  // Moyens réellement disponibles dans ce pays (serveur : identifiants configurés, opérateur présent) + devise de chacun.
-  const pm = usePaymentMethods(country);
 
   const offers = overview.plans;
   const offer = useMemo(() => offers.find((o) => o.id === planId) ?? offers[0] ?? null, [offers, planId]);
@@ -69,19 +60,6 @@ export default function PremiumCheckoutSheet({
 
   if (!open) return null;
 
-  // Devise selon le moyen : Mobile Money = devise du pays ; carte / PayPal = devise du prestataire (ex. EUR). CFA = prix du serveur ;
-  // autre devise = tableau de tarifs explicite, sinon « — » (non payable) : jamais de prix converti ou inventé.
-  const countryCurrency = getCountry(country)?.currency ?? "XAF";
-  const currencyOf = (m: PaymentMethodId | null) => (m ? pm.methods[m]?.currency : undefined) ?? countryCurrency;
-  const priceFor = (o: PlanOffer, m: PaymentMethodId | null = null): number | null => {
-    const cur = currencyOf(m);
-    return isCfaCurrency(cur) ? o.price : premiumPriceFor(overview.accountType, o.id, cur);
-  };
-  const fmt = (o: PlanOffer, m: PaymentMethodId | null = null) => {
-    const p = priceFor(o, m);
-    return p === null ? "—" : formatMoney(p, currencyOf(m), lang);
-  };
-
   // Dates affichées : renouvellement = on PROLONGE la période restante ; expiré = nouvelle période dès la confirmation.
   const expiresMs = sub.expiresAt ? new Date(sub.expiresAt).getTime() : NaN;
   const activeWithDate = sub.isActive && Number.isFinite(expiresMs);
@@ -95,19 +73,11 @@ export default function PremiumCheckoutSheet({
       setError(t("pay.choose"));
       return;
     }
-    if (priceFor(offer, method) === null) {
-      setError(t("pay.err.currency_unavailable"));
-      return;
-    }
-    if (!pm.methods[method]?.available) {
-      setError(t("pay.err.method_unavailable_country"));
-      return;
-    }
-    // MTN MoMo : le numéro est obligatoire et doit être valide — sinon aucun paiement n'est lancé.
+    // Mobile Money : le numéro est obligatoire et doit être valide — sinon aucun paiement n'est lancé.
     if (methodRequiresPhone(method)) {
-      const check = validateMobileMoneyPhone(phone, country);
+      const check = validateMobileMoneyPhone(phone);
       if (!check.ok) {
-        setPhoneError(country === DEFAULT_COUNTRY ? t("pay.err.phone_invalid") : t("pay.err.phone_invalid_country", { example: getCountry(country)?.example ?? "" }));
+        setPhoneError(t("pay.err.phone_invalid"));
         setError(null);
         return;
       }
@@ -117,9 +87,9 @@ export default function PremiumCheckoutSheet({
     setResumeRef(null);
     setBusy(true);
     try {
-      const result = await startPayment({ type: "premium", plan: offer.id, method, phone, country });
-      // Orange Money / carte / PayPal : page officielle du prestataire. MTN MoMo : confirmation sur le
-      // téléphone — la page de suivi vérifie le paiement côté serveur sans activer Premium prématurément.
+      const result = await startPayment({ type: "premium", plan: offer.id, method, phone });
+      // Mobile Money (MTN / Orange) : confirmation sur le téléphone — la page de suivi vérifie le paiement
+      // côté serveur sans activer Premium prématurément.
       window.location.href = result.paymentUrl ?? `/payments/return?ref=${encodeURIComponent(result.ref)}`;
     } catch (err) {
       setBusy(false);
@@ -182,7 +152,7 @@ export default function PremiumCheckoutSheet({
                     }`}
                   >
                     <span className="block">{o.durationDays} jours</span>
-                    <span className="block font-display text-sm text-ink">{fmt(o)}</span>
+                    <span className="block font-display text-sm text-ink">{o.price} FCFA</span>
                   </button>
                 ))}
               </div>
@@ -190,7 +160,7 @@ export default function PremiumCheckoutSheet({
 
             <div className="space-y-1.5 rounded-card bg-mist2 px-4 py-3 text-sm text-ink">
               <p>
-                Prix : <strong>{fmt(offer, method)}</strong>
+                Prix : <strong>{offer.price} FCFA</strong>
               </p>
               <p>
                 Validité : <strong>{offer.durationDays} jours</strong>
@@ -229,37 +199,8 @@ export default function PremiumCheckoutSheet({
               </div>
             ) : (
               <>
-                {enabledCountries.length > 1 && (
-                  <div className="mt-4">
-                    <label htmlFor="pay-country" className="block text-xs font-medium text-slate">
-                      {t("pay.country")}
-                    </label>
-                    <select
-                      id="pay-country"
-                      value={country}
-                      disabled={busy}
-                      onChange={(e) => {
-                        const next = e.target.value;
-                        setCountry(next);
-                        setMethod(null);
-                        setPhoneError(null);
-                        setError(null);
-                      }}
-                      className="mt-1 w-full rounded-card border border-mist bg-white px-3 py-2 text-sm text-ink focus:border-ink focus:outline-none"
-                    >
-                      {enabledCountries.map((code) => (
-                        <option key={code} value={code}>
-                          {countryFlag(code)} {countryName(code, lang)}
-                        </option>
-                      ))}
-                    </select>
-                    <p className="mt-1 text-xs text-slate">{t("pay.country.hint")}</p>
-                  </div>
-                )}
                 <h3 className="mt-4 font-display text-sm text-ink">Choisir un moyen de paiement</h3>
                 <PaymentMethodSelector
-                  country={country}
-                  availability={pm}
                   value={method}
                   onChange={(id) => {
                     setMethod(id);
@@ -285,7 +226,7 @@ export default function PremiumCheckoutSheet({
                   {busy
                     ? t("common.loading")
                     : method
-                      ? `${t("pay.button")} ${fmt(offer, method)} — ${t(`pay.method.${method}` as DictKey)}`
+                      ? `${t("pay.button")} ${offer.price} FCFA — ${t(`pay.method.${method}` as DictKey)}`
                       : t("pay.title")}
                 </button>
               </>

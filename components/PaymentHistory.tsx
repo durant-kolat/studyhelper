@@ -4,7 +4,15 @@ import { useEffect, useState } from "react";
 import { useI18n } from "@/lib/i18n/I18nProvider";
 import type { DictKey } from "@/lib/i18n/dictionaries";
 import { fetchPaymentHistory } from "@/lib/api";
-import { formatMoney } from "@/lib/payment-countries";
+
+/** Montant dans sa devise et selon la langue de l'interface (ex. fr : « 1 000 FCFA »). */
+function formatMoney(amount: number, currency: string, lang: string): string {
+  try {
+    return new Intl.NumberFormat(lang, { style: "currency", currency, maximumFractionDigits: 0 }).format(amount);
+  } catch {
+    return `${amount} ${currency}`;
+  }
+}
 import type { PaymentView } from "@/lib/billing/types";
 
 const CHIP: Record<string, string> = {
