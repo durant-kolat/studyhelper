@@ -10,8 +10,8 @@ export const dynamic = "force-dynamic";
  * Renouvellement automatique.
  *  - DÉSACTIVER : toujours possible (efface la référence de prélèvement et la prochaine tentative).
  *  - ACTIVER    : seulement si un prestataire offre réellement un prélèvement récurrent officiel.
- *                 Ce n'est le cas d'aucun moyen de paiement actuel (MTN MoMo, Orange Money,
- *                 Visa / Mastercard / PayPal) : on le dit clairement au lieu de le simuler, et
+ *                 Ce n'est le cas d'aucun moyen de paiement actuel (MTN MoMo, Orange Money
+ *                 via Fapshi) : on le dit clairement au lieu de le simuler, et
  *                 l'utilisateur renouvelle manuellement (rappels 7 j, 3 j et le jour J).
  */
 export async function POST(req: NextRequest) {
@@ -31,7 +31,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         {
           error:
-            "Le renouvellement automatique n'est pas encore disponible avec MTN MoMo, Orange Money, Visa / Mastercard ni PayPal : aucun prélèvement récurrent n'est implémenté. Renouvelle manuellement — nous te prévenons 7 jours avant, 3 jours avant et le jour de l'expiration.",
+            "Le renouvellement automatique n'est pas encore disponible avec MTN MoMo ni Orange Money : aucun prélèvement récurrent n'est implémenté. Renouvelle manuellement — nous te prévenons 7 jours avant, 3 jours avant et le jour de l'expiration.",
           code: "auto_renew_unavailable",
         },
         { status: 409 }
