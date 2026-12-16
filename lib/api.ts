@@ -458,7 +458,8 @@ export async function startPayment(request: StartPaymentRequest): Promise<StartP
   const body = { ...request, phone: methodRequiresPhone(request.method) ? request.phone?.trim() : undefined };
   const { res, data } = await paymentFetch("/api/payments/initiate", body);
   if (!res.ok || !data?.ref) {
-    throw new PaymentError(data?.error ?? "Impossible de lancer le paiement.", data?.code ?? null, data?.ref ?? null, res.status);
+    // Sans message du serveur (réponse non lisible : coupure, délai dépassé), on indique au moins le code HTTP pour diagnostiquer.
+    throw new PaymentError(data?.error ?? `Impossible de lancer le paiement (erreur ${res.status}).`, data?.code ?? null, data?.ref ?? null, res.status);
   }
   return data as StartPaymentResult;
 }
