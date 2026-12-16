@@ -15,6 +15,9 @@ import { toPaymentView, PAYMENT_COLUMNS, type PaymentRow } from "@/lib/payments-
 import type { StartPaymentResult } from "@/lib/billing/types";
 
 export const runtime = "nodejs";
+// L'appel au prestataire (demande de paiement envoyée au téléphone) peut prendre plusieurs secondes : on laisse 60 s à la fonction
+// (sans cela, une limite de 10 s sur Vercel coupe la requête et renvoie une page d'erreur au lieu d'un message).
+export const maxDuration = 60;
 
 // Anti-abus : au-delà, on demande d'attendre (chaque initiation crée une ligne et appelle un prestataire).
 const MAX_ATTEMPTS_PER_10_MIN = 8;
@@ -45,6 +48,16 @@ function urlsFor(provider: PaymentProvider, ref: string) {
  * du prestataire (webhooks, /api/payments/verify, tâche planifiée).
  */
 export async function POST(req: NextRequest) {
+  // Toute exception imprévue devient une réponse JSON lisible (et une ligne dans les journaux Vercel), jamais une page d'erreur muette.
+  try {
+    return await handlePost(req);
+  } catch (err) {
+    console.error("[payments/initiate] exception non gérée :", err instanceof Error ? `${err.name}: ${err.message}` : err);
+    return fail("Erreur du serveur au lancement du paiement. Réessaie dans un instant.", 500, "server_error");
+  }
+}
+
+async function handlePost(req: NextRequest): Promise<NextResponse> {
   const user = await getAuthenticatedUser(req);
   if (!user) return fail("Non authentifié.", 401);
   const userId = user.id;
