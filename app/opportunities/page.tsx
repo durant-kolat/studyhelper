@@ -200,7 +200,7 @@ export default function OpportunitiesPage() {
         </div>
         <button
           onClick={() => setShowForm((s) => !s)}
-          className="flex shrink-0 items-center gap-2 rounded-card bg-clay px-4 py-2 text-sm text-paper hover:bg-clay/90"
+          className="flex shrink-0 items-center gap-2 rounded-card bg-electric px-4 py-2 text-sm text-paper hover:bg-electric/90"
         >
           <Plus size={16} /> Proposer une opportunité
         </button>
@@ -291,7 +291,7 @@ export default function OpportunitiesPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="rounded-card bg-clay px-4 py-2 text-sm text-paper hover:bg-clay/90 disabled:opacity-60"
+            className="rounded-card bg-electric px-4 py-2 text-sm text-paper hover:bg-electric/90 disabled:opacity-60"
           >
             {submitting ? "Envoi…" : "Soumettre pour modération"}
           </button>

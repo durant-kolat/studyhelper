@@ -183,7 +183,7 @@ export default function Home() {
             <div className="mt-8 flex flex-wrap gap-3 [text-shadow:none]">
               <Link
                 href="/register"
-                className="rounded-card bg-clay px-5 py-3 text-sm font-medium text-paper hover:bg-clay/90"
+                className="rounded-card bg-electric px-5 py-3 text-sm font-medium text-paper hover:bg-electric/90"
               >
                 Commencer maintenant →
               </Link>

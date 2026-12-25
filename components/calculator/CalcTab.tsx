@@ -131,7 +131,7 @@ const TONE_CLASSES: Record<NonNullable<PadKey["tone"]>, string> = {
   num: "border-mist bg-white text-ink hover:border-ink",
   op: "border-mist bg-mist2 text-ink hover:border-ink",
   danger: "border-mist bg-white text-clay hover:border-clay",
-  equals: "border-clay bg-clay text-paper hover:bg-clay/90",
+  equals: "border-electric bg-electric text-paper hover:bg-electric/90",
 };
 
 export default function CalcTab({ settings, ans, onCommit, injection }: Props) {

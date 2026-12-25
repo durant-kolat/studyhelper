@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import Link from "next/link";
 import { GraduationCap, LayoutDashboard, Settings, ShieldCheck, X } from "lucide-react";
 import { navItems } from "./Sidebar";
+import { openToolsSheet } from "@/lib/floating-tools";
 import { useI18n } from "@/lib/i18n/I18nProvider";
 
 // Menu de navigation pour petits écrans : la barre latérale est masquée
@@ -41,8 +42,8 @@ export default function MobileNav({
   if (!open) return null;
 
   const linkClass = (isActive: boolean) =>
-    `flex items-center gap-3 rounded-card px-3 py-3 text-sm transition-colors ${
-      isActive ? "bg-white/10 text-paper" : "text-paper/70 hover:bg-white/5 hover:text-paper"
+    `flex w-full items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition-colors ${
+      isActive ? "bg-electric text-white shadow-lg shadow-electric/30" : "text-paper/70 hover:bg-white/10 hover:text-white"
     }`;
 
   return (
@@ -60,8 +61,10 @@ export default function MobileNav({
       >
         <div className="mb-5 flex items-center justify-between px-2">
           <span className="flex items-center gap-2">
-            <GraduationCap size={22} className="text-gold" />
-            <span className="font-display text-lg text-paper">Study Helper</span>
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-electric to-violet">
+              <GraduationCap size={20} className="text-white" />
+            </span>
+            <span className="font-display text-lg font-bold text-white">Study Helper</span>
           </span>
           <button
             type="button"
@@ -74,12 +77,27 @@ export default function MobileNav({
         </div>
 
         <div className="flex flex-1 flex-col gap-1">
-          {navItems.map(({ key, href, labelKey, icon: Icon }) => (
-            <Link key={key} href={href} onClick={onClose} className={linkClass(key === active)}>
-              <Icon size={18} />
-              {t(labelKey)}
-            </Link>
-          ))}
+          {navItems.map(({ key, href, labelKey, icon: Icon }) =>
+            key === "tools" ? (
+              <button
+                key={key}
+                type="button"
+                onClick={() => {
+                  onClose();
+                  openToolsSheet();
+                }}
+                className={linkClass(false)}
+              >
+                <Icon size={18} />
+                {t(labelKey)}
+              </button>
+            ) : (
+              <Link key={key} href={href} onClick={onClose} aria-current={key === active ? "page" : undefined} className={linkClass(key === active)}>
+                <Icon size={18} />
+                {t(labelKey)}
+              </Link>
+            ),
+          )}
 
           {canModerate && (
             <Link href="/admin/moderation" onClick={onClose} className={`${linkClass(active === "moderation")} mt-2 border border-gold/30`}>

@@ -87,7 +87,7 @@ export default function PlannerWizard({ initial, onGenerate, onCancel, busy }: {
         {id && OPTIONAL.includes(id) && <span>{pt("wizard.optional")}</span>}
       </div>
       <div className="mb-5 h-1.5 w-full overflow-hidden rounded-full bg-mist" role="progressbar" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100}>
-        <div className="h-full bg-clay transition-all" style={{ width: `${summary ? 100 : progress}%` }} />
+        <div className="h-full bg-electric transition-all" style={{ width: `${summary ? 100 : progress}%` }} />
       </div>
       <h2 className="mb-4 font-display text-lg text-ink">{stepTitle}</h2>
 

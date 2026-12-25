@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Calculator, Trash2, X } from "lucide-react";
 import type { Cx } from "@/lib/calc/engine";
 import { CalcSettings, DEFAULT_SETTINGS } from "@/lib/calc/ui-helpers";
-import { announceToolOpen, onOtherToolOpen } from "@/lib/floating-tools";
+import { announceToolOpen, onOtherToolOpen, onToolRequest } from "@/lib/floating-tools";
 import CalcTab, { Committed, Injection } from "./calculator/CalcTab";
 import EquationsTab from "./calculator/EquationsTab";
 import AnalysisTab from "./calculator/AnalysisTab";
@@ -122,6 +122,15 @@ export default function FloatingCalculator() {
 
   // Ne se chevauche jamais avec l'horloge ; Échap referme.
   useEffect(() => onOtherToolOpen("calculator", () => setOpen(false)), []);
+  // Ouverture demandée par le menu « Outils » (barre de navigation).
+  useEffect(
+    () =>
+      onToolRequest("calculator", () => {
+        setOpen(true);
+        announceToolOpen("calculator");
+      }),
+    [],
+  );
   useEffect(() => {
     if (!open) return;
     const onKey = (event: KeyboardEvent) => {
@@ -169,10 +178,10 @@ export default function FloatingCalculator() {
         aria-expanded={open}
         aria-controls="floating-calculator-panel"
         onClick={toggle}
-        className="fixed z-50 flex h-12 w-12 items-center justify-center rounded-full bg-clay text-paper shadow-lg hover:bg-clay/90"
+        className="fixed z-50 flex h-12 w-12 items-center justify-center rounded-full bg-electric text-paper shadow-lg hover:bg-electric/90"
         style={{
           right: "1rem",
-          bottom: "calc(1rem + env(safe-area-inset-bottom, 0px))",
+          bottom: "calc(var(--bottom-nav, 0px) + 1rem)",
         }}
       >
         {open ? <X size={20} /> : <Calculator size={20} />}
@@ -186,7 +195,7 @@ export default function FloatingCalculator() {
           className="floating-panel fixed z-50 flex flex-col rounded-card border border-mist bg-white shadow-xl"
           style={{
             right: "1rem",
-            bottom: "calc(5rem + env(safe-area-inset-bottom, 0px))",
+            bottom: "calc(var(--bottom-nav, 0px) + 5rem)",
             width: "min(22rem, calc(100vw - 2rem))",
           }}
         >

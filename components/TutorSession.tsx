@@ -405,7 +405,7 @@ export default function TutorSession({ courseId, title, live: startLive = false,
           <button
             type="button"
             onClick={toggleLive}
-            className={`flex items-center gap-1 rounded-card px-3 py-1.5 text-xs ${live ? "bg-clay text-white" : "border border-mist text-ink hover:border-ink"}`}
+            className={`flex items-center gap-1 rounded-card px-3 py-1.5 text-xs ${live ? "bg-electric text-white" : "border border-mist text-ink hover:border-ink"}`}
           >
             {live ? <PhoneOff size={14} /> : <Phone size={14} />} {live ? tt("liveStop") : tt("liveStart")}
           </button>
@@ -610,7 +610,7 @@ export default function TutorSession({ courseId, title, live: startLive = false,
                 disabled={busy && !listening}
                 aria-label={tt("mic")}
                 title={tt("mic")}
-                className={`rounded-card p-2.5 ${listening ? "bg-clay text-white" : "border border-mist text-ink hover:border-ink"} disabled:opacity-40`}
+                className={`rounded-card p-2.5 ${listening ? "bg-electric text-white" : "border border-mist text-ink hover:border-ink"} disabled:opacity-40`}
               >
                 {listening ? <Square size={18} /> : <Mic size={18} />}
               </button>

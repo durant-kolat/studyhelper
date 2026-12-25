@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import AppShell from "@/components/AppShell";
 import ProgressCard, { SubjectProgress } from "@/components/ProgressCard";
 import Notification from "@/components/Notification";
@@ -10,7 +10,17 @@ import { todayLocalISO } from "@/lib/utils";
 import { minutesBetween } from "@/lib/schedule";
 import { CheckCircle2, Circle } from "lucide-react";
 import AdSlot from "@/components/ads/AdSlot";
-import StudyInsights from "@/components/StudyInsights";
+import { useHomeData } from "@/components/home/useHomeData";
+import WelcomeBanner from "@/components/home/WelcomeBanner";
+import QuickAccessGrid from "@/components/home/QuickAccessGrid";
+import ProgressOverview from "@/components/home/ProgressOverview";
+import ContinueLearning from "@/components/home/ContinueLearning";
+import AIRecommendations from "@/components/home/AIRecommendations";
+import OtherFeatures from "@/components/home/OtherFeatures";
+import DashboardSkeleton from "@/components/home/DashboardSkeleton";
+import { computeHomeStats } from "@/lib/home-stats";
+import { computeInsights } from "@/lib/dashboard-stats";
+import { levelFromXp } from "@/lib/badges";
 import { useI18n } from "@/lib/i18n/I18nProvider";
 import { displayFirstName, greetingPeriod } from "@/lib/greeting";
 import { greetingText } from "@/lib/i18n/greeting-strings";
@@ -29,7 +39,11 @@ export default function DashboardPage() {
   const [progress, setProgress] = useState<SubjectProgress[]>([]);
   const [today, setToday] = useState<ScheduleRow[]>([]);
   const [loadingToday, setLoadingToday] = useState(true);
-  const { lang } = useI18n();
+  const { lang, t } = useI18n();
+  const home = useHomeData();
+  const data = home.data;
+  const stats = useMemo(() => (data ? computeHomeStats(data.results, data.study, new Date(), lang) : null), [data, lang]);
+  const insights = useMemo(() => (data ? computeInsights(data.results) : null), [data]);
   const [firstName, setFirstName] = useState<string | null>(null);
   // Heure LOCALE de l'appareil, remise à jour chaque minute (changement de période / de jour).
   const [hour, setHour] = useState(() => new Date().getHours());
@@ -87,7 +101,31 @@ export default function DashboardPage() {
       : 0;
 
   return (
-    <AppShell active="dashboard" title={greetingText(lang, greetingPeriod(hour), firstName)}>
+    <AppShell active="dashboard" title={t("nav.dashboard")}>
+      {home.loading ? (
+        <DashboardSkeleton />
+      ) : (
+        <div className="space-y-6 sm:space-y-8">
+          {data && stats && insights ? (
+            <>
+              <WelcomeBanner greeting={greetingText(lang, greetingPeriod(hour), firstName)} level={levelFromXp(data.xp)} goal={data.goal} hasCourses={data.courseCount > 0} />
+              <QuickAccessGrid
+                stats={{ courseCount: data.courseCount, examCount: stats.examCount, quizCount: stats.quizCount, convCount: data.convCount, todayDone: completedCount, todayTotal: revisions.length }}
+              />
+              <ProgressOverview stats={stats} courseCount={data.courseCount} />
+              <div className="grid gap-4 sm:gap-6 lg:grid-cols-5">
+                <div className="lg:col-span-3"><ContinueLearning data={data} /></div>
+                <div className="lg:col-span-2"><AIRecommendations insights={insights} /></div>
+              </div>
+            </>
+          ) : (
+            <p role="alert" className="rounded-2xl border border-mist bg-white p-4 text-sm text-slate">
+              Impossible de charger tes statistiques pour le moment : tes accès rapides et ton planning du jour restent disponibles ci-dessous.
+            </p>
+          )}
+
+          <section aria-labelledby="today-title">
+            <h2 id="today-title" className="mb-3 font-display text-lg font-bold text-ink sm:text-xl">Aujourd&apos;hui</h2>
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
           <div className="rounded-card border border-mist bg-white p-5">
@@ -127,7 +165,7 @@ export default function DashboardPage() {
                     item.subject || item.is_exam;
                   return (
                     <li key={item.id} className="flex items-center gap-4">
-                      <span className="w-14 shrink-0 font-display text-sm text-clay">
+                      <span className="w-14 shrink-0 font-display text-sm font-semibold text-electric">
                         {item.start_time}
                       </span>
                       <span
@@ -203,9 +241,13 @@ export default function DashboardPage() {
           </div>
         </div>
       </div>
-      <StudyInsights />
-      {/* Publicité discrète, SOUS les cartes principales : ne masque ni statistiques ni fonctions. */}
-      <div className="mt-6"><AdSlot slot="dashboard_inline" /></div>
+          </section>
+
+          <OtherFeatures />
+          {/* Publicité discrète, SOUS les cartes principales : ne masque ni statistiques ni fonctions. */}
+          <AdSlot slot="dashboard_inline" />
+        </div>
+      )}
     </AppShell>
   );
 }

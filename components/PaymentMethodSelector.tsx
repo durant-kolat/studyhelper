@@ -61,7 +61,7 @@ export default function PaymentMethodSelector({
               disabled={disabled}
               onClick={() => onChange(id)}
               className={`flex w-full items-center gap-3 rounded-card border px-3 py-2.5 text-left transition disabled:opacity-60 ${
-                selected ? "border-clay bg-clay/5 ring-1 ring-clay" : "border-mist hover:border-ink"
+                selected ? "border-electric bg-electric/5 ring-1 ring-clay" : "border-mist hover:border-ink"
               }`}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -79,7 +79,7 @@ export default function PaymentMethodSelector({
               <span
                 aria-hidden="true"
                 className={`h-4 w-4 shrink-0 rounded-full border ${
-                  selected ? "border-clay bg-clay shadow-[inset_0_0_0_3px_white]" : "border-mist"
+                  selected ? "border-electric bg-electric shadow-[inset_0_0_0_3px_white]" : "border-mist"
                 }`}
               />
             </button>

@@ -7,6 +7,8 @@ import Header from "./Header";
 import FloatingCalculator from "./FloatingCalculator";
 import FloatingClock from "./FloatingClock";
 import MobileNav from "./MobileNav";
+import BottomNav from "./BottomNav";
+import ToolsSheet from "./ToolsSheet";
 import CelebrationBanner from "./CelebrationBanner";
 import NotificationScheduler from "./NotificationScheduler";
 import { supabase } from "@/lib/supabase";
@@ -29,6 +31,7 @@ export default function AppShell({
   const [menuOpen, setMenuOpen] = useState(false);
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
   const [userName, setUserName] = useState<string | null>(null);
+  const [pendingToday, setPendingToday] = useState(0);
 
   // La photo change depuis la page profil : l'en-tête se met à jour sans rechargement.
   useEffect(() => {
@@ -80,6 +83,17 @@ export default function AppShell({
           setAvatarUrl((extra?.avatar_url as string | null | undefined) ?? null);
           setUserName((extra?.full_name as string | null | undefined) ?? null);
         });
+
+      // Cloche : nombre RÉEL d'activités du planning d'aujourd'hui non terminées (aucun point factice).
+      const d = new Date();
+      const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      supabase
+        .from("schedule_items")
+        .select("id", { count: "exact", head: true })
+        .eq("owner_id", data.session.user.id)
+        .eq("item_date", today)
+        .eq("completed", false)
+        .then(({ count }) => setPendingToday(count ?? 0));
     });
   }, [router, active]);
 
@@ -90,7 +104,8 @@ export default function AppShell({
 
   if (checking) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-paper text-sm text-slate">
+      <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-paper text-sm text-slate">
+        <span className="h-8 w-8 animate-spin rounded-full border-2 border-mist border-t-electric motion-reduce:animate-none" aria-hidden />
         Chargement…
       </div>
     );
@@ -107,10 +122,10 @@ export default function AppShell({
           xp={xp}
           avatarUrl={avatarUrl}
           userName={userName}
+          pendingToday={pendingToday}
         />
-        {/* pb-28 : réserve la place des outils flottants (calculatrice + horloge)
-            pour qu'ils ne masquent jamais un bouton en bas de page. */}
-        <main className="flex-1 px-6 py-6 pb-28 sm:px-8">
+        {/* Le bas de page réserve la place des outils flottants ET de la navigation inférieure mobile (--bottom-nav). */}
+        <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-5 pb-[calc(7rem+var(--bottom-nav))] sm:px-8 sm:py-6">
           <CelebrationBanner />
           {children}
         </main>
@@ -122,6 +137,8 @@ export default function AppShell({
         canModerate={canModerate}
         isAdmin={isAdmin}
       />
+      <BottomNav active={active} />
+      <ToolsSheet />
       <FloatingClock />
       <FloatingCalculator />
       <NotificationScheduler />

@@ -9,6 +9,7 @@ import {
   TIMEZONE_CHANGED_EVENT,
   announceToolOpen,
   onOtherToolOpen,
+  onToolRequest,
 } from "@/lib/floating-tools";
 
 // Horloge flottante — INDÉPENDANTE de la calculatrice (composant, état et
@@ -66,6 +67,15 @@ export default function FloatingClock() {
 
   // Ne se chevauche jamais avec la calculatrice ; Échap referme.
   useEffect(() => onOtherToolOpen("clock", () => setOpen(false)), []);
+  // Ouverture demandée par le menu « Outils » (barre de navigation).
+  useEffect(
+    () =>
+      onToolRequest("clock", () => {
+        setOpen(true);
+        announceToolOpen("clock");
+      }),
+    [],
+  );
   useEffect(() => {
     if (!open) return;
     const onKey = (event: KeyboardEvent) => {
@@ -100,7 +110,7 @@ export default function FloatingClock() {
         className="fixed z-50 flex h-12 items-center gap-2 rounded-full bg-ink px-4 text-paper shadow-lg hover:bg-ink/90"
         style={{
           right: "4.5rem",
-          bottom: "calc(1rem + env(safe-area-inset-bottom, 0px))",
+          bottom: "calc(var(--bottom-nav, 0px) + 1rem)",
         }}
       >
         <Clock size={16} className="shrink-0 text-gold" aria-hidden="true" />
@@ -120,7 +130,7 @@ export default function FloatingClock() {
           className="floating-panel fixed z-50 overflow-y-auto rounded-card border border-mist bg-white p-5 shadow-xl"
           style={{
             right: "1rem",
-            bottom: "calc(5rem + env(safe-area-inset-bottom, 0px))",
+            bottom: "calc(var(--bottom-nav, 0px) + 5rem)",
             width: "min(19rem, calc(100vw - 2rem))",
           }}
         >

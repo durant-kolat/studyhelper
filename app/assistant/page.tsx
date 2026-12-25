@@ -916,7 +916,7 @@ export default function AssistantPage() {
             <button
               type="submit"
               disabled={sending}
-              className="mt-5 flex w-full items-center justify-center gap-2 rounded-card bg-clay py-3 text-sm font-medium text-paper hover:bg-clay/90 disabled:opacity-60"
+              className="mt-5 flex w-full items-center justify-center gap-2 rounded-card bg-electric py-3 text-sm font-medium text-paper hover:bg-electric/90 disabled:opacity-60"
             >
               {sending ? (
                 <>
@@ -1034,7 +1034,7 @@ export default function AssistantPage() {
                       <button
                         type="button"
                         onClick={retry}
-                        className="rounded-card bg-clay px-3 py-1.5 text-xs font-medium text-paper hover:bg-clay/90"
+                        className="rounded-card bg-electric px-3 py-1.5 text-xs font-medium text-paper hover:bg-electric/90"
                       >
                         Réessayer
                       </button>
@@ -1079,8 +1079,8 @@ export default function AssistantPage() {
                     {voicePhase === "listening" && (
                       <>
                         <span className="relative flex h-3 w-3">
-                          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-clay opacity-60" />
-                          <span className="relative inline-flex h-3 w-3 rounded-full bg-clay" />
+                          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-electric opacity-60" />
+                          <span className="relative inline-flex h-3 w-3 rounded-full bg-electric" />
                         </span>
                         {t("voice.conv.listening")}
                       </>
@@ -1109,7 +1109,7 @@ export default function AssistantPage() {
                       <button
                         type="button"
                         onClick={voiceStopListening}
-                        className="flex items-center gap-1 rounded-full bg-clay px-3 py-1.5 text-xs font-medium text-paper hover:bg-clay/90"
+                        className="flex items-center gap-1 rounded-full bg-electric px-3 py-1.5 text-xs font-medium text-paper hover:bg-electric/90"
                       >
                         <Square size={12} /> {t("voice.conv.stopListening")}
                       </button>
@@ -1127,7 +1127,7 @@ export default function AssistantPage() {
                         <button
                           type="button"
                           onClick={voiceInterruptSpeech}
-                          className="flex items-center gap-1 rounded-full bg-clay px-3 py-1.5 text-xs font-medium text-paper hover:bg-clay/90"
+                          className="flex items-center gap-1 rounded-full bg-electric px-3 py-1.5 text-xs font-medium text-paper hover:bg-electric/90"
                         >
                           <Square size={12} /> {t("voice.conv.interrupt")}
                         </button>
@@ -1138,7 +1138,7 @@ export default function AssistantPage() {
                         type="button"
                         onClick={voiceResume}
                         disabled={sending}
-                        className="flex items-center gap-1 rounded-full bg-clay px-3 py-1.5 text-xs font-medium text-paper hover:bg-clay/90 disabled:opacity-60"
+                        className="flex items-center gap-1 rounded-full bg-electric px-3 py-1.5 text-xs font-medium text-paper hover:bg-electric/90 disabled:opacity-60"
                       >
                         <Play size={12} /> {t("voice.conv.resume")}
                       </button>
@@ -1203,7 +1203,7 @@ export default function AssistantPage() {
                   aria-label={listening ? t("voice.stop") : t("voice.listen")}
                   className={`rounded-card p-3 disabled:opacity-40 ${
                     listening
-                      ? "animate-pulse bg-clay text-paper"
+                      ? "animate-pulse bg-electric text-paper"
                       : "border border-mist text-slate hover:border-ink hover:text-ink"
                   }`}
                 >
@@ -1214,7 +1214,7 @@ export default function AssistantPage() {
                 type="submit"
                 aria-label="Envoyer"
                 disabled={sending || !input.trim()}
-                className="rounded-card bg-clay p-3 text-paper hover:bg-clay/90 disabled:opacity-50"
+                className="rounded-card bg-electric p-3 text-paper hover:bg-electric/90 disabled:opacity-50"
               >
                 {sending ? <Loader2 size={18} className="animate-spin" /> : <Send size={18} />}
               </button>

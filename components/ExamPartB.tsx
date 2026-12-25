@@ -143,7 +143,7 @@ export default function ExamPartB({
         <button type="button" onClick={onBack} disabled={finishing} className="rounded-card border border-mist px-5 py-2.5 text-sm text-ink hover:border-ink disabled:opacity-40">
           Retour aux QCM
         </button>
-        <button type="button" onClick={onFinish} disabled={finishing} className="flex items-center gap-2 rounded-card bg-clay px-5 py-2.5 text-sm text-paper hover:bg-clay/90 disabled:opacity-60">
+        <button type="button" onClick={onFinish} disabled={finishing} className="flex items-center gap-2 rounded-card bg-electric px-5 py-2.5 text-sm text-paper hover:bg-electric/90 disabled:opacity-60">
           {finishing ? (
             <>
               <Loader2 size={15} className="animate-spin" /> {progress ?? "Correction…"}

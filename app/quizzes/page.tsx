@@ -165,7 +165,7 @@ export default function QuizzesPage() {
                 <div className="h-2 w-full rounded-full bg-mist2">
                   <div
                     className={`h-2 rounded-full ${
-                      pct >= 80 ? "bg-forest" : pct >= 60 ? "bg-gold" : "bg-clay"
+                      pct >= 80 ? "bg-forest" : pct >= 60 ? "bg-gold" : "bg-electric"
                     }`}
                     style={{ width: `${pct}%` }}
                   />

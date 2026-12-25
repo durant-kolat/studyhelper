@@ -118,7 +118,7 @@ function CVTab() {
         <button
           type="submit"
           disabled={loading}
-          className="flex items-center gap-2 rounded-card bg-clay px-4 py-2 text-sm text-paper hover:bg-clay/90 disabled:opacity-60"
+          className="flex items-center gap-2 rounded-card bg-electric px-4 py-2 text-sm text-paper hover:bg-electric/90 disabled:opacity-60"
         >
           {loading ? <Loader2 size={15} className="animate-spin" /> : null}
           {loading ? "Génération…" : "Générer mon CV"}
@@ -296,7 +296,7 @@ function LetterTab() {
         <button
           type="submit"
           disabled={loading}
-          className="flex items-center gap-2 rounded-card bg-clay px-4 py-2 text-sm text-paper hover:bg-clay/90 disabled:opacity-60"
+          className="flex items-center gap-2 rounded-card bg-electric px-4 py-2 text-sm text-paper hover:bg-electric/90 disabled:opacity-60"
         >
           {loading ? <Loader2 size={15} className="animate-spin" /> : null}
           {loading ? "Génération…" : "Générer ma lettre"}
@@ -369,7 +369,7 @@ function InterviewTab() {
         <button
           type="submit"
           disabled={sending}
-          className="flex items-center gap-2 rounded-card bg-clay px-4 py-2 text-sm text-paper hover:bg-clay/90 disabled:opacity-60"
+          className="flex items-center gap-2 rounded-card bg-electric px-4 py-2 text-sm text-paper hover:bg-electric/90 disabled:opacity-60"
         >
           {sending ? <Loader2 size={15} className="animate-spin" /> : null}
           {sending ? "Préparation…" : "Démarrer l'entretien"}
@@ -410,7 +410,7 @@ function InterviewTab() {
         <button
           type="submit"
           disabled={sending || !input.trim()}
-          className="rounded-card bg-clay p-2.5 text-paper hover:bg-clay/90 disabled:opacity-50"
+          className="rounded-card bg-electric p-2.5 text-paper hover:bg-electric/90 disabled:opacity-50"
         >
           <Send size={18} />
         </button>
@@ -587,7 +587,7 @@ function PortfolioTab() {
       <div className="mb-4 flex justify-end">
         <button
           onClick={() => setShowForm((s) => !s)}
-          className="flex items-center gap-2 rounded-card bg-clay px-4 py-2 text-sm text-paper hover:bg-clay/90"
+          className="flex items-center gap-2 rounded-card bg-electric px-4 py-2 text-sm text-paper hover:bg-electric/90"
         >
           <Plus size={16} /> Ajouter un projet
         </button>
@@ -709,7 +709,7 @@ function OrientationTab() {
         <button
           type="submit"
           disabled={loading}
-          className="flex items-center gap-2 rounded-card bg-clay px-4 py-2 text-sm text-paper hover:bg-clay/90 disabled:opacity-60"
+          className="flex items-center gap-2 rounded-card bg-electric px-4 py-2 text-sm text-paper hover:bg-electric/90 disabled:opacity-60"
         >
           {loading ? <Loader2 size={15} className="animate-spin" /> : null}
           {loading ? "Analyse…" : "Trouver des pistes"}

@@ -6,7 +6,7 @@ export type SubjectProgress = {
 function colorFor(percent: number) {
   if (percent >= 80) return "bg-forest";
   if (percent >= 60) return "bg-gold";
-  return "bg-clay";
+  return "bg-electric";
 }
 
 export default function ProgressCard({ data }: { data: SubjectProgress[] }) {

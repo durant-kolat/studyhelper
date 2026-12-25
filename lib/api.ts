@@ -618,11 +618,3 @@ export async function gradeOpenAnswers(resultId: string): Promise<{ items: OpenA
   if (!res.ok) throw new Error(data.error ?? "La correction de la Partie B a échoué.");
   return data;
 }
-
-/** Historique des paiements de l'utilisateur connecté (50 derniers). */
-export async function fetchPaymentHistory(): Promise<import("./billing/types").PaymentView[]> {
-  const res = await fetch("/api/payments/history", { headers: await authHeader(), cache: "no-store" });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.error ?? "Historique indisponible.");
-  return data.payments ?? [];
-}

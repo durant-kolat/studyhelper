@@ -7,7 +7,6 @@ import { supabase } from "@/lib/supabase";
 import AvatarUploader from "@/components/AvatarUploader";
 import PremiumStatusCard from "@/components/PremiumStatusCard";
 import LearnerMemoryCard from "@/components/LearnerMemoryCard";
-import PaymentHistory from "@/components/PaymentHistory";
 import CelebrationSettings from "@/components/CelebrationSettings";
 import { Loader2, ShieldCheck, ShieldOff, Smartphone, Bell, BellOff, Globe } from "lucide-react";
 import {
@@ -90,7 +89,6 @@ export default function ProfilePage() {
         </div>
 
         <PremiumStatusCard accountType={profile.account_type} />
-        <PaymentHistory />
       </div>
 
       <LearnerMemoryCard />

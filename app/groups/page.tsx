@@ -188,7 +188,7 @@ export default function GroupsPage() {
           <button
             type="submit"
             disabled={creating}
-            className="rounded-card bg-clay px-4 py-2 text-sm text-paper hover:bg-clay/90 disabled:opacity-60"
+            className="rounded-card bg-electric px-4 py-2 text-sm text-paper hover:bg-electric/90 disabled:opacity-60"
           >
             {creating ? "Création…" : "Créer"}
           </button>

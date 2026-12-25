@@ -243,7 +243,7 @@ function ChatTab({ groupId, userId }: { groupId: string; userId: string | null }
           type="submit"
           aria-label="Envoyer"
           disabled={!input.trim()}
-          className="rounded-card bg-clay p-2.5 text-paper hover:bg-clay/90 disabled:opacity-50"
+          className="rounded-card bg-electric p-2.5 text-paper hover:bg-electric/90 disabled:opacity-50"
         >
           <Send size={18} />
         </button>
@@ -304,7 +304,7 @@ function DocumentsTab({ groupId, userId }: { groupId: string; userId: string | n
       <div className="mb-4 flex justify-end">
         <button
           onClick={openPicker}
-          className="flex items-center gap-2 rounded-card bg-clay px-4 py-2 text-sm text-paper hover:bg-clay/90"
+          className="flex items-center gap-2 rounded-card bg-electric px-4 py-2 text-sm text-paper hover:bg-electric/90"
         >
           <Plus size={16} /> Partager un de mes cours
         </button>
@@ -433,7 +433,7 @@ function QuestionsTab({ groupId, userId }: { groupId: string; userId: string | n
         <button
           type="submit"
           disabled={!newQuestion.trim()}
-          className="rounded-card bg-clay px-4 py-2.5 text-sm text-paper hover:bg-clay/90 disabled:opacity-50"
+          className="rounded-card bg-electric px-4 py-2.5 text-sm text-paper hover:bg-electric/90 disabled:opacity-50"
         >
           Poser
         </button>
@@ -738,7 +738,7 @@ function PlanningTab({ groupId, userId }: { groupId: string; userId: string | nu
           </div>
           <button
             type="submit"
-            className="rounded-card bg-clay px-4 py-2 text-sm text-paper hover:bg-clay/90"
+            className="rounded-card bg-electric px-4 py-2 text-sm text-paper hover:bg-electric/90"
           >
             Ajouter au planning
           </button>
@@ -800,7 +800,7 @@ function CallTab({ groupId }: { groupId: string }) {
         </p>
         <button
           onClick={() => setJoined(true)}
-          className="rounded-card bg-clay px-5 py-2.5 text-sm text-paper hover:bg-clay/90"
+          className="rounded-card bg-electric px-5 py-2.5 text-sm text-paper hover:bg-electric/90"
         >
           Rejoindre l'appel
         </button>
@@ -942,7 +942,7 @@ function GroupAssistantTab() {
             onClick={toggleListening}
             aria-label="Parler à l'assistant"
             className={`rounded-card p-2.5 ${
-              listening ? "animate-pulse bg-clay text-paper" : "border border-mist text-slate"
+              listening ? "animate-pulse bg-electric text-paper" : "border border-mist text-slate"
             }`}
           >
             <Mic size={16} />
@@ -952,7 +952,7 @@ function GroupAssistantTab() {
           type="submit"
           disabled={sending || !input.trim()}
           aria-label="Envoyer"
-          className="rounded-card bg-clay p-2.5 text-paper disabled:opacity-50"
+          className="rounded-card bg-electric p-2.5 text-paper disabled:opacity-50"
         >
           <Send size={16} />
         </button>
@@ -1013,7 +1013,7 @@ function AccessGate({
       <button
         onClick={handleJoin}
         disabled={joining}
-        className="w-full rounded-card bg-clay px-4 py-2.5 text-sm text-paper hover:bg-clay/90 disabled:opacity-60"
+        className="w-full rounded-card bg-electric px-4 py-2.5 text-sm text-paper hover:bg-electric/90 disabled:opacity-60"
       >
         {joining ? "Connexion au groupe…" : "Rejoindre le groupe"}
       </button>

@@ -210,7 +210,7 @@ function BrowseTab({ userId }: { userId: string | null }) {
                   <button
                     onClick={() => toggleBooking(offer.id)}
                     disabled={bookingId === offer.id}
-                    className="flex items-center gap-1 rounded-card bg-clay px-3 py-1.5 text-xs text-paper hover:bg-clay/90 disabled:opacity-60"
+                    className="flex items-center gap-1 rounded-card bg-electric px-3 py-1.5 text-xs text-paper hover:bg-electric/90 disabled:opacity-60"
                   >
                     {openOfferId === offer.id ? "Annuler" : "Réserver"}
                   </button>
@@ -236,7 +236,7 @@ function BrowseTab({ userId }: { userId: string | null }) {
                   <button
                     onClick={() => handleBook(offer)}
                     disabled={bookingId === offer.id || !method}
-                    className="mt-3 flex w-full items-center justify-center gap-1 rounded-card bg-clay px-3 py-2 text-xs text-paper hover:bg-clay/90 disabled:opacity-60"
+                    className="mt-3 flex w-full items-center justify-center gap-1 rounded-card bg-electric px-3 py-2 text-xs text-paper hover:bg-electric/90 disabled:opacity-60"
                   >
                     {bookingId === offer.id ? <Loader2 size={13} className="animate-spin" /> : null}
                     {method ? `Payer ${offer.price} FCFA avec ${PAYMENT_METHODS[method].label}` : "Choisis un moyen de paiement"}
@@ -374,7 +374,7 @@ function MyOffersTab({ userId }: { userId: string | null }) {
       <div className="mb-4 flex justify-end">
         <button
           onClick={() => setShowForm((s) => !s)}
-          className="flex items-center gap-2 rounded-card bg-clay px-4 py-2 text-sm text-paper hover:bg-clay/90"
+          className="flex items-center gap-2 rounded-card bg-electric px-4 py-2 text-sm text-paper hover:bg-electric/90"
         >
           <Plus size={16} /> Créer une offre
         </button>

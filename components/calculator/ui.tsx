@@ -46,7 +46,7 @@ export function PrimaryButton({ children }: { children: React.ReactNode }) {
   return (
     <button
       type="submit"
-      className="mt-3 w-full rounded-card bg-clay py-2.5 text-sm font-medium text-paper hover:bg-clay/90"
+      className="mt-3 w-full rounded-card bg-electric py-2.5 text-sm font-medium text-paper hover:bg-electric/90"
     >
       {children}
     </button>

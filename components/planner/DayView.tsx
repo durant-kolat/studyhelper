@@ -76,7 +76,7 @@ export default function DayView({ items, nowMin, readOnly, bounds, onStart, onDo
             <p className="font-display text-lg text-clay">{stats.percent} %</p>
           </div>
           <div className="h-2 overflow-hidden rounded-full bg-mist" role="progressbar" aria-valuenow={stats.percent} aria-valuemin={0} aria-valuemax={100}>
-            <div className="h-full bg-clay transition-all" style={{ width: `${stats.percent}%` }} />
+            <div className="h-full bg-electric transition-all" style={{ width: `${stats.percent}%` }} />
           </div>
           <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate">
             <span>{pt("progress.done", { n: stats.done })}</span>

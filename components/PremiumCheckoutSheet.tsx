@@ -148,7 +148,7 @@ export default function PremiumCheckoutSheet({
                     disabled={busy}
                     onClick={() => setPlanId(o.id)}
                     className={`rounded-card border px-2 py-2 text-center text-xs ${
-                      o.id === offer.id ? "border-clay bg-clay/5 text-ink" : "border-mist text-slate hover:border-ink"
+                      o.id === offer.id ? "border-electric bg-electric/5 text-ink" : "border-mist text-slate hover:border-ink"
                     }`}
                   >
                     <span className="block">{o.durationDays} jours</span>

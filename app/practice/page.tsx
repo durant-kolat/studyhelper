@@ -297,7 +297,7 @@ export default function PracticePage() {
             onClick={toggleListening}
             aria-label={listening ? t("voice.stop") : t("voice.listen")}
             className={`flex h-10 shrink-0 items-center justify-center rounded-card px-3 ${
-              listening ? "animate-pulse bg-clay text-paper" : "border border-mist text-slate hover:border-ink hover:text-ink"
+              listening ? "animate-pulse bg-electric text-paper" : "border border-mist text-slate hover:border-ink hover:text-ink"
             }`}
           >
             <Mic size={16} />

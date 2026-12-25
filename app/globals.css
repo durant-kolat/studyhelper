@@ -7,8 +7,19 @@ html {
 }
 
 body {
-  background-color: #FBF7F0;
-  color: #1B1F3B;
+  background-color: #F7F8FC;
+  color: #172554;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Hauteur de la barre de navigation inférieure (mobile uniquement) : sert à décaler les outils flottants et le contenu. */
+:root {
+  --bottom-nav: 0px;
+}
+@media (max-width: 639px) {
+  :root {
+    --bottom-nav: calc(3.75rem + env(safe-area-inset-bottom, 0px));
+  }
 }
 
 /* lignes de cahier discrètes derrière le contenu du dashboard */
@@ -17,24 +28,26 @@ body {
     to bottom,
     transparent,
     transparent 43px,
-    #E4E1D8 44px
+    #E2E8F0 44px
   );
 }
 
 ::selection {
-  background: #E8A33D;
-  color: #1B1F3B;
+  background: #F5B51B;
+  color: #172554;
 }
 
 :focus-visible {
-  outline: 2px solid #C1542E;
+  outline: 2px solid #2563EB;
   outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
   * {
     animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
@@ -43,13 +56,13 @@ body {
    avec repli sur `vh` pour les navigateurs plus anciens. */
 .floating-panel {
   max-height: calc(100vh - 7rem);
-  max-height: calc(100dvh - 7rem - env(safe-area-inset-bottom, 0px));
+  max-height: calc(100dvh - 7rem - var(--bottom-nav) - env(safe-area-inset-bottom, 0px));
 }
 
 /* Cadre de l'assistant : occupe la hauteur visible restante (en-tête + marge
    basse réservée aux outils flottants déduits). */
 .assistant-frame {
   height: calc(100vh - 11rem);
-  height: calc(100dvh - 11rem);
+  height: calc(100dvh - 11rem - var(--bottom-nav));
   min-height: 26rem;
 }

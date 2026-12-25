@@ -413,7 +413,7 @@ export default function ExamsPage() {
           <button
             onClick={handleStart}
             disabled={generating}
-            className="mt-5 flex w-full items-center justify-center gap-2 rounded-card bg-clay py-2.5 text-sm font-medium text-paper hover:bg-clay/90 disabled:opacity-60"
+            className="mt-5 flex w-full items-center justify-center gap-2 rounded-card bg-electric py-2.5 text-sm font-medium text-paper hover:bg-electric/90 disabled:opacity-60"
           >
             {generating ? (
               <>
@@ -508,7 +508,7 @@ export default function ExamsPage() {
           <button
             onClick={handleFinish}
             disabled={finishing}
-            className="rounded-card bg-clay px-5 py-2.5 text-sm text-paper hover:bg-clay/90 disabled:opacity-60"
+            className="rounded-card bg-electric px-5 py-2.5 text-sm text-paper hover:bg-electric/90 disabled:opacity-60"
           >
             {finishing ? "Correction…" : "Terminer l'examen"}
           </button>
